@@ -39,7 +39,6 @@
     "typescript-nodemon-setup",
     "typescript-prettier-setup"
   ],
-  "author": "Shubham Sharma(https://github.com/shubham-sharmas)",
   "license": "ISC",
   "devDependencies": {
     "@types/cors": "^2.8.17",
