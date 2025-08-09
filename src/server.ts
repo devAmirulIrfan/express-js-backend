@@ -2,6 +2,7 @@ import express from 'express';
 import { PrismaClient } from '@prisma/client';
 import cors from 'cors';
 import routerTodo from './routes/route.todo';
+import { httpErrorHandler } from './middleware/middleware-errorHandler';
 
 const prisma = new PrismaClient();
 const app = express();
@@ -9,6 +10,9 @@ const app = express();
 app.use(cors({ origin: 'http://localhost:4200' }));
 app.use(express.json());
 app.use('/', routerTodo);
+
+// Error handler on last
+app.use(httpErrorHandler);
 
 // @ SCAFFOLD REST API
 
