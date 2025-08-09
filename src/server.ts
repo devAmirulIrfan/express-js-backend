@@ -1,8 +1,9 @@
-import express from 'express';
 import { PrismaClient } from '@prisma/client';
 import cors from 'cors';
+import express from 'express';
+import { httpErrorHandler } from './middleware/middleware.errorHandler';
+import routerAuthenticate from './routes/route.authenticate';
 import routerTodo from './routes/route.todo';
-import { httpErrorHandler } from './middleware/middleware-errorHandler';
 
 const prisma = new PrismaClient();
 const app = express();
@@ -10,9 +11,8 @@ const app = express();
 app.use(cors({ origin: 'http://localhost:4200' }));
 app.use(express.json());
 app.use('/', routerTodo);
-
-// Error handler on last
-app.use(httpErrorHandler);
+app.use('/', routerAuthenticate);
+app.use(httpErrorHandler); // Error handler on last
 
 // @ SCAFFOLD REST API
 
