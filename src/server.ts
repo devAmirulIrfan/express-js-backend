@@ -4,13 +4,16 @@ import express from 'express';
 import { httpErrorHandler } from './middleware/middleware.errorHandler';
 import routerAuthenticate from './routes/route.authenticate';
 import routerTodo from './routes/route.todo';
+import helmet from 'helmet';
+import routerArena from './routes/route.arena';
 
 const prisma = new PrismaClient();
 const app = express();
-
+app.use(helmet());
 app.use(cors({ origin: 'http://localhost:4200' }));
 app.use(express.json());
 app.use('/', routerTodo);
+app.use('/', routerArena);
 app.use('/', routerAuthenticate);
 app.use(httpErrorHandler); // Error handler on last
 

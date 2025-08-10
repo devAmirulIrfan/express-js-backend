@@ -13,10 +13,29 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
 model Todo {
-  id Int @id @default(autoincrement())
-  title String
-  completed Boolean @default(false)
+  id        Int      @id @default(autoincrement())
+  title     String
+  completed Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model Arena {
+  id        Int      @id @default(autoincrement())
+  arenaName String
+  createdAt DateTime @default(now())
+
+  // One to many relationships
+  bouts ArenaBout[]
+}
+
+model ArenaBout {
+  id            Int      @id @default(autoincrement())
+  boutNumber    Int
+  arenaBoutName String   @default("Unnamed Bout")
+  maxBoutNumber Int
+  createdAt     DateTime @default(now())
+
+  arenaId Int
+  arena   Arena @relation(fields: [arenaId], references: [id])
 }
